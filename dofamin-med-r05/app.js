@@ -21,7 +21,7 @@ const mats=[
  ['Стойка и вставка','Белый композит и металл','A5','#fffdf9','Белый композит огибает углы стойки. Вдоль фасада идёт тонкая металлическая вставка. В варианте А она разделена по линии открывания правой секции.']
 ];
 let tone='E',lit=true,v='B',view=0,zone=0,midx=0,layer='Plan',compare=false;
-const fmt=i=>String(i+1).padStart(2,'0'),path=n=>n.endsWith('.svg')?n:((tone==='S'&&!['Stone','Ceiling'].includes(n))?(n.startsWith('Map')?'MapS'+n.slice(3):'S'+n):n)+'.webp',idxs=[2,1,3,4,5];
+const fmt=i=>String(i+1).padStart(2,'0'),path=n=>n.endsWith('.svg')?n:((tone!=='E'&&!['Stone','Ceiling'].includes(n))?(n.startsWith('Map')?'Map'+tone+n.slice(3):tone+n):n)+'.webp',idxs=[2,1,3,4,5];
 const pic=(x=v,i=view)=>i===3?'B4':x+idxs[i],routePic=i=>i===2?v+'2':routes[i][4];
 const setImg=(el,id,alt)=>{let url=path(id);if(el.getAttribute('src')!==url){el.src=url;if(el.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.55},{opacity:1}],{duration:245})}el.alt=alt};
 const press=(s,fn)=>$$(s).forEach((el,i)=>el.setAttribute('aria-pressed',String(fn(el,i))));
@@ -57,15 +57,22 @@ routes.forEach(([s,title,x,y],i)=>{
 $('#advance').onclick=()=>{zone=(zone+1)%6;showRoute();if(innerWidth<701)$('#pointOpen').scrollIntoView({block:'start'})};
 mats.forEach(([name,call,pic,color,detail],i)=>{
  const sec=document.createElement('section');sec.id='mat'+i;$('#materialsList').append(sec);
- const btn=make('#mat'+i,name,{'aria-expanded':String(i===0),'aria-controls':'txt'+i},()=>{midx=i;showMat();if(innerWidth<701)$('.matphoto').scrollIntoView({block:'start'})});
+ const btn=make('#mat'+i,name,{'aria-expanded':String(i===0),'aria-controls':'txt'+i},()=>{midx=i;showMat();const box=$('.matbox');if(innerWidth<701&&(box.getBoundingClientRect().top<-10||box.getBoundingClientRect().bottom>innerHeight))box.scrollIntoView({block:'start'})});
  const chip=document.createElement('i');chip.className='sample';chip.style.backgroundColor=color;btn.prepend(chip);
  const desc=document.createElement('p');desc.id='txt'+i;desc.textContent=detail;sec.append(desc);
 });
 function showMat(){
  const [name,call,img]=mats[midx];
+ $('#matIndex').textContent=fmt(midx)+' / 06   ·   '+name;
+ $('#matOpen').setAttribute('aria-label','Увеличить. '+call);
  setImg($('#matPic'),img,name+'. '+call);$('#callout').textContent=call;
  $$('#materialsList button').forEach((el,i)=>{el.setAttribute('aria-expanded',String(i===midx));el.nextElementSibling.hidden=i!==midx})
 }
+function stepMat(d){midx=(midx+d+mats.length)%mats.length;showMat()}
+$('#matNext').onclick=()=>stepMat(1);
+$('#matPrev').onclick=()=>stepMat(-1);
+$('#matOpen').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepMat(e.key==='ArrowRight'?1:-1)}};
+gesture($('#matOpen'),stepMat);
 function showPlan(){
  const words=layer==='Plan'?[v==='A'?'Справа у стойки откидная секция шириной 450 мм. При открытой секции от неподвижной части до стены остаётся 885 мм. Механизм нужно согласовать с изготовителем.':'Стойка сдвинута влево. Справа проход шириной 810 мм остаётся открытым.','Цифры на листе обозначают бахилы, шкаф, банкетку, стойку и проход в соседний зал.']:layer==='Power'?['Для каждого рабочего места предусмотрены четыре розетки и сетевой порт. На правой стене отмечена сервисная пара, за стойкой вывод для арки.','Это эскиз расположения точек. Питание подсветки по периметру и подключение оборудования уточняются в рабочем проекте.']:['Вход ведёт в зону регистрации. Слева расположен зал ожидания с кофе, за ним коридор к кабинетам. Педиатрия занимает отдельное помещение.','На общей схеме показан вариант А. Выбор стойки меняет только входную группу.'];
  $('#planInfo').innerHTML=words.map(t=>'<p>'+t+'</p>').join('');
@@ -91,8 +98,11 @@ function openSet(arr,i=0){set=arr;current=i;modal.showModal();slide(0)}
 $('#heroOpen').onclick=()=>openSet(titles.map((title,i)=>[pic(v,i),title+' · '+pos[v]]),view);
 $('#mapOpen').onclick=()=>openSet([['MapA','А · Стойка по центру'],['MapB','Б · Стойка слева']],v==='A'?0:1);
 $('#pointOpen').onclick=()=>openSet(routes.map((r,i)=>[routePic(i),r[1]]),zone);
-$('#matOpen').onclick=()=>openSet(mats.map(m=>[m[2],m[1]]),midx);
-$$('[data-large]').forEach((e,i)=>e.onclick=()=>openSet($$('[data-large]').map(x=>[x.dataset.large,x.querySelector('img').alt]),i));
+$('#matOpen').onclick=()=>{modal.dataset.series='materials';openSet(mats.map(m=>[m[2],m[1]]),midx)};
+modal.addEventListener('close',()=>{if(modal.dataset.series==='materials'){midx=current;showMat();delete modal.dataset.series}});
+const loungeSet=()=>$$('[data-large]').filter(x=>!x.closest('[hidden]')).map(x=>[x.dataset.large,x.querySelector('img').alt]);
+$$('[data-large]').forEach((e,i)=>e.onclick=()=>openSet(loungeSet(),i));
+$('#seating').onclick=()=>openSet([['Sofa','Диван у экрана'],['Chair','Коралловый стул'],['B6','Диван у зеркала'],['Fabric','Кожа и кант'],['B4','Эмаль и свет в проёме'],['Window','Места у окна']]);
 $('#sheetOpen').onclick=$('#planOpen').onclick=()=>openSet([[targetName(),$('#drawing').alt]]);
 $('#dismiss').onclick=()=>modal.close();$('#scale').onclick=$('#full').onclick=()=>scale(!$('.canvas').classList.contains('enlarge'));
 $('#back').onclick=()=>slide(-1);$('#forward').onclick=()=>slide(1);
@@ -113,28 +123,60 @@ function setLamp(on){
 }
 $$('[data-lit]').forEach(e=>e.onclick=()=>setLamp(e.dataset.lit==='1'));
 $('#signOpen').onclick=()=>openSet([['Off','Вывеска без подсветки'],['B5','Вывеска с подсветкой']],lit?1:0);
+const loungeText=$('#loungeCopy').textContent,oldRoute=routes.map(a=>[...a]),vinylNote=mats[4][4];
 function changeTone(t){
  tone=t;document.documentElement.dataset.tone=t;
- press('[data-tone]',e=>e.dataset.tone===tone);
- $('#toneText').textContent=t==='E'?'В центре росписи фиолетовый и голубой переходят в коралловый и солнечный жёлтый.':'Широкие полупрозрачные волны пересекаются. Сквозь цвет видна кремовая фактура стены.';
- $$('#lounge [data-large]').forEach(b=>{let i=b.querySelector('img');setImg(i,b.dataset.large,i.alt)});
- $('#mat4 i').style.backgroundColor=t==='E'?'#066b5d':'#26569c';
- mats[4][1]=(t==='E'?'Изумрудный':'Синий')+' винил с вкраплениями';
+ press('button[data-tone]',e=>e.dataset.tone===tone);
+ $('#toneText').textContent=t==='L'?'Голубая кожа и рельефная спинка цвета ириса. У коралловых стульев солнечный кант. Все четыре оттенка встречаются на своде арки.':t==='E'?'В центре росписи фиолетовый и голубой переходят в коралловый и солнечный жёлтый.':'Широкие полупрозрачные волны пересекаются. Сквозь цвет видна кремовая фактура стены.';
+ const leather=t==='L';
+ $('#seating').hidden=$('.leatherDetails').hidden=!leather;
+ $('#loungeCopy').textContent=leather?'У двух столиков стоят четыре коралловых стула с открытой спинкой. За ними кожаный диван с мягкими подлокотниками. Обивка повторяет цвета арки.':loungeText;
+ routes[1][1]=leather?'Гардероб и диван':oldRoute[1][1];
+ routes[1][5]=leather?'На кожаном диване длиной 1,6 м удобно переобуться у входа. За ним круглое зеркало, справа шкаф со сдвижными дверцами.':oldRoute[1][5];
+ routes[3][5]=leather?'Левый и правый углы проёма скруглены по-разному. По внутренней кромке проходит тёплый свет. На эмали голубой переходит в фиолетовый, солнечный и коралловый.':oldRoute[3][5];
+ routes[4][5]=leather?'Вдоль стены стоит диван с рельефной спинкой. У двух столиков четыре одинаковых коралловых стула на тонких опорах.':oldRoute[4][5];
+ $('#markers').children[1].setAttribute('aria-label',routes[1][1]);$('#markers').children[1].title=routes[1][1];
+ const win=$('[data-large=Window] img');win.alt=leather?'Стулья у окна и кожаный диван':'Вид от прохода на окно, столик и банкетку';
+ $$('#lounge [data-large]').forEach(b=>{let i=b.querySelector('img');if(!b.closest('[hidden]'))setImg(i,b.dataset.large,i.alt)});
+ mats[4][4]=leather?'На подушках диванов голубая кожа, на рельефных спинках оттенок ириса. Коралловые стулья отделаны жёлтым кантом. До заказа проверяем на образце, как кожа, швы и кант переносят уборку средствами клиники.':vinylNote;
+ $('#txt4').textContent=mats[4][4];
+ $('#mat4 i').style.backgroundColor=leather?'#6a56b3':t==='E'?'#066b5d':'#26569c';
+ mats[4][1]=leather?'Кожа · четыре цвета':(t==='E'?'Изумрудный':'Синий')+' винил с вкраплениями';
  showHero();showRoute();showMat();setLamp(lit)
 }
-$$('[data-tone]').forEach(e=>e.onclick=()=>changeTone(e.dataset.tone));
+$$('button[data-tone]').forEach(e=>e.onclick=()=>{if(e.closest('.mattones'))midx=4;changeTone(e.dataset.tone)});
 const initial=new URLSearchParams(location.search);
 const requested=initial.get('layout')==='a'?'A':'B';
 lit=initial.get('sign')!=='day';
 select(requested);
-changeTone(initial.get('finish')==='blue'?'S':'E');
+changeTone(initial.get('finish')==='leather'?'L':initial.get('finish')==='blue'?'S':'E');
 function saveSelection(){
  if(!/^https?:$/.test(location.protocol))return;
  const url=new URL(location.href);
- for(const [key,value] of [['layout',v==='A'?'a':''],['finish',tone==='S'?'blue':''],['sign',lit?'':'day']]){
+ for(const [key,value] of [['layout',v==='A'?'a':''],['finish',tone==='L'?'leather':tone==='S'?'blue':''],['sign',lit?'':'day']]){
     if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)
  }
  history.replaceState(null,'',url);
 }
-for (const el of document.querySelectorAll('[data-v],[data-tone],[data-lit]'))el.addEventListener('click',saveSelection);
+for (const el of document.querySelectorAll('[data-v],button[data-tone],[data-lit]'))el.addEventListener('click',saveSelection);
 
+
+
+// A browser can suppress the click immediately after a fast swipe.
+// Accept a stationary single finger on the same control and consume its synthetic click.
+for(const button of $$('.matnav button,.mattones button,#back,#forward,#dismiss,#scale,#matOpen')){
+ let start=null;
+ button.addEventListener('touchstart',ev=>{start=ev.touches.length===1?ev.touches[0]:null},{passive:true});
+ button.addEventListener('touchcancel',()=>{start=null},{passive:true});
+ button.addEventListener('touchmove',ev=>{
+   if(!start||ev.touches.length!==1||Math.hypot(ev.touches[0].clientX-start.clientX,ev.touches[0].clientY-start.clientY)>9)start=null
+ },{passive:true});
+ button.addEventListener('touchend',ev=>{
+   const begin=start;start=null;
+   if(!begin||ev.touches.length||!ev.cancelable||ev.defaultPrevented)return;
+   const end=ev.changedTouches[0];
+   if(begin.identifier===end.identifier&&Math.hypot(end.clientX-begin.clientX,end.clientY-begin.clientY)<9&&button.contains(document.elementFromPoint(end.clientX,end.clientY))){
+     ev.preventDefault();button.focus({preventScroll:true});button.click()
+   }
+ },{passive:false});
+}
