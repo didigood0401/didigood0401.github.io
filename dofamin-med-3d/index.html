@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДофаминМед · Входная группа и зал ожидания</title>
+<meta property="og:title" content="ДофаминМед · Входная группа и зал ожидания">
+<meta property="og:description" content="Две расстановки, три варианта отделки и сравнение подсветки вывески.">
+<meta property="og:image" content="https://didigood0401.github.io/dofamin-med-r06/LWindow.webp">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fbf8f3">
+<meta name="description" content="ДофаминМед. Два варианта стойки регистрации, зал ожидания, отделка и планы помещений.">
+<link rel="icon" href="data:,"><style>@font-face{font-family:Inter;src:url(../dofamin-med-r06/Inter-cyrillic.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Inter;src:url(../dofamin-med-r06/Inter-latin.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
+:root{--ink:#202c2b;--berry:#246759;--deep:#15493f;--cream:#fbf8f3;--line:#d5cbc6;--ash:#545f5c;--sand:#f0e9e2;--pad:clamp(20px,4.7vw,100px)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{font:450 16px/1.53 Inter,Arial,sans-serif;letter-spacing:-.018em;background:var(--cream);color:var(--ink)}button,a{color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #337c9c;outline-offset:3px}
+button:active{opacity:.83}button,a{transition:color .2s,background-color .2s}img{display:block;width:100%;height:auto}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;flex:none;stroke-linecap:round;stroke-linejoin:round}button svg{vertical-align:middle}.left{transform:rotate(180deg)}.vertical{transform:rotate(90deg)}.up{transform:rotate(-90deg)}
+.skip{position:absolute;top:-200px;left:8px;z-index:20;background:#fff;padding:1rem}.skip:focus{top:0}
+.wrap{width:min(calc(100% - var(--pad)*2),1520px);margin:auto}header{border-bottom:1px solid var(--line);background:#fffdfa}
+.head,nav,.legend,.pdf,.textlink,.head a,.tools,.slidepanel,.mapunder{display:flex;align-items:center}
+.head,.mapunder{justify-content:space-between}.head{gap:25px;height:89px}
+.brand{width:clamp(163px,16vw,223px)}nav{gap:clamp(16px,2.1vw,36px)}nav a,.pdf,.textlink{font-weight:580;font-size:15px;white-space:nowrap}nav a{min-height:44px}
+.pdf,.textlink{gap:12px;width:fit-content;color:var(--berry);min-height:42px}
+.pdf{padding:10px 20px;background:var(--deep);color:white;border-radius:4px}.pdf svg{width:18px}
+.hero{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:5%;padding:clamp(32px,3.8vw,60px) 0 clamp(58px,6.8vw,112px)}
+.intro{align-self:start;padding:clamp(10px,2vw,40px) 0 0}.label{font-size:12px;font-weight:720;letter-spacing:.105em;text-transform:uppercase;color:var(--berry);line-height:1.5}
+h1,h2,h3{font-weight:565;line-height:1.04;text-wrap:balance;letter-spacing:-.053em}
+h1{font-size:clamp(52px,5.8vw,99px);line-height:.98;margin:24px 0}
+.lead,.heading>p{font-size:clamp(16px,1.27vw,21px);line-height:1.54;letter-spacing:-.018em;color:#485350;text-wrap:pretty}
+.switch{display:flex;margin:clamp(24px,2.5vw,41px) 0 19px;border:1px solid #8c9995;border-radius:4px;max-width:415px;align-self:start}
+.switch button{padding:13px 10px;font-size:clamp(14px,1.09vw,18px);font-weight:605;flex:1;line-height:1.32}
+.switch button[aria-pressed=true]{background:var(--deep);color:white;box-shadow:0 0 0 1px var(--deep)}
+.copy p,.detail p,.matgrid p,.plancontent p{font-size:clamp(15px,1.15vw,19px);color:var(--ash);line-height:1.59;text-wrap:pretty}
+dl{display:flex;gap:14%;margin:clamp(22px,2.3vw,40px) 0 16px;border-top:1px solid var(--line);padding-top:20px}
+dt{font-size:13px;color:var(--ash)}dd{margin-top:5px;font-size:clamp(22px,2.08vw,34px);font-weight:515;letter-spacing:-.045em;line-height:1.2}
+.gallery{grid-column:2;grid-row:1/4;min-width:0}
+.heroimg,.open,.map,.matphoto{position:relative;display:block;width:100%}.heroimg,.detail .open,.matphoto,.loungegrid .open{aspect-ratio:4/3;background:#e6ded6}
+.open img,.heroimg .open{height:100%;object-fit:cover}.open{cursor:zoom-in;overflow:hidden}
+.max{position:absolute;right:15px;top:15px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:rgba(255,253,249,.95);color:var(--ink);box-shadow:0 2px 8px #2c172118}
+.legend{padding:14px 0;gap:12px}.legend>span{font-size:13px;color:var(--ash);font-variant-numeric:tabular-nums}
+.legend strong{font-weight:615;line-height:1.24;font-size:clamp(15px,1.18vw,20px)}
+#compare{margin-left:auto;font-size:14px;font-weight:610;color:var(--berry);padding:10px 0;border-bottom:1px solid currentColor;line-height:1;margin-right:8px}
+.circle{width:44px;height:44px;flex-shrink:0;border:1px solid #bba8af;border-radius:50%;display:grid;place-items:center}
+.film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.1vw,17px)}
+.film button{font-size:clamp(13px,1.06vw,16px);font-weight:560;text-align:left;border-bottom:2px solid transparent;color:var(--ash);padding-bottom:8px}
+.film img{object-fit:cover;aspect-ratio:1.85;margin-bottom:8px;opacity:.76}.film button[aria-pressed=true]{color:var(--berry);border-color:currentColor}.film button[aria-pressed=true] img,.film button:hover img{opacity:1}
+#split{position:absolute;inset:0;--x:50%;overflow:hidden}#split img,#split input{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#split input{opacity:0;cursor:ew-resize;margin:0}#split:focus-within{outline:3px solid #337c9c}#leftPhoto{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.bar{position:absolute;left:var(--x);height:100%;width:2px;background:#fff;box-shadow:0 0 4px #0005}.bar i{position:absolute;top:50%;height:46px;width:46px;background:#fff;display:grid;place-items:center;font-size:24px;font-style:normal;border-radius:50%;transform:translate(-50%,-50%)}
+.leftTag,.rightTag{position:absolute;top:16px;left:16px;background:var(--deep);color:white;padding:5px 13px}.rightTag{left:auto;right:16px}
+.route,#lounge,#materials,#plans{padding-block:clamp(55px,6.7vw,110px)}.route{background:var(--sand)}
+.heading,.routegrid,.matgrid,.plangrid{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(32px,5vw,90px)}
+.heading{align-items:end;margin-bottom:clamp(26px,3.15vw,50px)}
+h2{font-size:clamp(40px,4.3vw,73px);margin-top:14px}h3{font-size:clamp(25px,2.15vw,36px);line-height:1.16;margin:18px 0 12px}
+.map{background:#e8e2de}.map img{aspect-ratio:5/4}
+.spot{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;font-weight:680;line-height:1;background:white;color:var(--deep);border:1px solid #fff9;box-shadow:0 1px 5px #36182b50}
+.spot[aria-pressed=true]{background:var(--berry);color:white;box-shadow:0 0 0 6px #ffffff90}
+.mapunder{gap:16px;margin-top:12px}.mapunder .textlink{font-size:14px}#keynames{display:flex;gap:1px 14px;flex-wrap:wrap}
+#keynames button{font-size:14px;color:#62545d;min-height:38px;line-height:1.2;text-align:left}
+#keynames button[aria-pressed=true]{color:var(--berry);font-weight:665;text-decoration:underline;text-underline-offset:5px}
+.detail{display:flex;flex-direction:column}.detail h3 span{color:var(--berry);font-size:.76em;vertical-align:.09em;margin-right:.45em;font-variant-numeric:tabular-nums}.routebuttons{margin-top:14px}.detail img,.matphoto img{aspect-ratio:4/3}
+.loungegrid{display:grid;gap:26px;grid-template-columns:2.17fr 1fr}.loungegrid figure:first-child{grid-row:span 2}.loungegrid figure{align-self:start}figcaption,.footnote{font-size:14px;line-height:1.5;color:var(--ash);margin-top:11px}
+#materials{color:var(--cream);background:#173631}#materials .heading>p,.matgrid p,#materials .footnote{color:#d6dfdb}#materials .label{color:#acd9c9}
+.matgrid{align-items:start;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+#materialsList{border-top:1px solid #ffffff3d}
+#materialsList button{width:100%;display:flex;align-items:center;gap:15px;min-height:63px;font-weight:545;font-size:clamp(18px,1.52vw,25px);text-align:left;letter-spacing:-.036em;padding:13px 0;line-height:1.24}
+#materialsList button:after{content:'+';margin-left:auto;font-size:1.15em;font-weight:400}#materialsList button[aria-expanded=true]:after{content:'−'}#materialsList button[aria-expanded=true]{color:#b4e8d6}
+#materialsList section{border-bottom:1px solid #ffffff3d}#materialsList p{margin:0 0 22px 40px;color:#d6dfdb;font-size:clamp(15px,1.08vw,18px)}
+.sample{height:25px;width:25px;border:1px solid #fff5;border-radius:50%;flex:none}.matphoto{align-self:center}
+#callout{position:absolute;background:var(--cream);color:var(--ink);bottom:5%;left:4%;padding:10px 16px;pointer-events:none;box-shadow:0 3px 20px #21101d1a;font-size:clamp(13px,1.13vw,18px);font-weight:610;max-width:85%}
+.footnote{max-width:790px;margin-top:28px}.plangrid{grid-template-columns:1fr 1.65fr;align-items:start}.plancontent .switch{margin-top:0}.planlist{margin:32px 0 24px}
+.planlist button{text-align:left;display:block;border-top:1px solid var(--line);width:100%;padding-block:14px;font-size:19px;font-weight:590}.planlist button:last-child{border-bottom:1px solid var(--line)}.planlist button[aria-pressed=true]{color:var(--berry)}.planlist button[aria-pressed=true]:after{content:'→';float:right}
+#planInfo p+p{margin-top:12px}#sheetOpen{margin-top:21px}
+.planpic{height:clamp(510px,47vw,720px);padding:16px;background:#fff;border:1px solid var(--line)}.planpic img{object-fit:contain}
+footer{background:var(--sand);padding-block:32px}footer .wrap{display:flex;align-items:center;gap:30px;justify-content:space-between}footer p:first-child{font-weight:650}footer p+p{font-size:14px;color:var(--ash);max-width:520px}
+dialog{border:none;background:#1f151d;color:white;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;position:fixed;inset:0}
+dialog[open]{display:grid;grid-template-rows:62px minmax(0,1fr) 70px}
+dialog::backdrop{background:#1f151d}.tools,.slidepanel{justify-content:space-between;gap:12px;padding-inline:var(--pad)}.tools button{min-height:44px}.slidepanel{justify-content:center;text-align:center}.slidepanel span{min-width:min(47vw,280px);font-size:15px}.canvas{overflow:auto;overscroll-behavior:contain}.canvas img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}.canvas.enlarge img{width:185%;height:185%;cursor:zoom-out;max-width:none}.canvas.sheet{background:#fff}.canvas.sheet.enlarge img{min-width:1260px;min-height:1200px;height:auto;width:165%}body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+@media(hover:hover){.circle:hover,.spot:hover,.pdf:hover{color:white;background:var(--berry)}nav a:hover,.textlink:hover,.planlist button:hover{color:#aa376b}#materialsList button:hover{color:#b4e8d6}.open:hover .max{background:var(--deep);color:white}.switch button[aria-pressed=false]:hover{background:#dfebe6}}
+@media(max-width:1120px){:root{--pad:3.6vw}.hero{grid-template-columns:32% 1fr;column-gap:3.5%}.intro{padding-top:0}.head{gap:15px;height:79px}.head a{font-size:14px}.brand{width:163px}nav{gap:15px}.pdf{padding-inline:15px}.copy p,.lead{font-size:15px}h1{font-size:5.8vw;margin-block:18px}dl{gap:10%;padding-top:12px;margin:17px 0 8px}.switch{margin-block:20px 14px}.legend{gap:10px}.film button{font-size:12px}.film img{aspect-ratio:1.55}.routegrid,.heading,.matgrid,.plangrid{gap:32px}.routegrid{grid-template-columns:1.43fr 1fr}#materialsList button{min-height:53px}.matgrid{grid-template-columns:1.14fr 1fr}}
+@media(max-width:940px){:root{--pad:4vw}.head{display:grid;grid-template-columns:1fr auto;height:auto;padding-top:18px;gap:10px}nav{grid-column:1/3;grid-row:2;gap:25px;justify-content:space-between}.hero{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:22px;padding-top:35px}.intro{grid-column:1/2}.intro .lead{display:none}h1{font-size:clamp(38px,5.6vw,51px);margin:10px 0 0}h1 br{display:none}.hero .switch{align-self:end;margin:0;width:281px}.gallery{grid-column:1/3;grid-row:2}.copy{grid-column:1/3;display:grid;grid-template-columns:1.25fr 1fr;gap:10px 26px}.copy dl{margin:0;border:0;border-left:1px solid var(--line);padding:3px 0 0 24px}.copy .textlink{grid-column:1/-1}.film button{font-size:14px}.heading{grid-template-columns:1.2fr 1fr;gap:20px}.heading>p{font-size:15px}.routegrid{grid-template-columns:1.25fr 1fr;gap:19px}.detail h3{margin-top:13px}.detail p{font-size:14px}.mapunder{display:block}#keynames button{min-height:39px}.spot{width:31px;height:31px;font-size:13px}.loungegrid{gap:19px;grid-template-columns:2.25fr 1fr}.matgrid{gap:22px;grid-template-columns:1fr 1fr}.matphoto{align-self:start;margin-top:4px;position:sticky;top:18px}#materialsList button{min-height:51px;font-size:17px;padding-block:10px}#materialsList p{font-size:14px;margin:0 0 14px}.plangrid{grid-template-columns:1fr 1.28fr;gap:20px}.planpic{height:510px;padding:4px}footer .wrap{display:grid;grid-template-columns:1fr auto;gap:12px}footer p+p{grid-row:2;grid-column:span 2}}
+@media(max-width:700px){:root{--pad:5vw}.head{padding-top:15px;gap:6px}.head a{font-size:13px}.head nav{gap:18px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}.head nav a{min-height:46px}.brand{width:min(43vw,175px)}.head .pdf{padding:9px 13px;gap:8px;font-size:12px;min-height:39px}
+.hero{display:flex;flex-direction:column;gap:17px;padding:29px 0 44px}.hero .switch,.plancontent .switch{width:100%;max-width:none}.switch button{min-height:45px;padding:11px 6px}.intro .label,.label{font-size:11px}.intro h1{font-size:clamp(33px,9vw,54px);line-height:1.07}.copy{display:block}.copy dl{border:0;border-top:1px solid var(--line);margin:20px 0 12px;padding:16px 0 0;gap:19%}.copy dd{font-size:25px}.legend{gap:7px;display:grid;grid-template-columns:1fr auto auto auto;grid-template-rows:auto auto;padding:10px 0 13px}.legend .circle{width:39px;height:39px}.legend>span{font-size:11px;grid-row:1;line-height:1.1}.legend strong{grid-row:2;grid-column:1;align-self:start;font-size:14px;letter-spacing:-.035em}.legend button{grid-row:1/3}#compare{font-size:12px;margin:0 4px 0 0;white-space:nowrap}.max{top:9px;right:9px;width:36px;height:36px}.max svg{width:18px}.film{gap:7px}.film img{aspect-ratio:1.1;margin-bottom:6px}.film button{font-size:clamp(10px,2.87vw,13px);padding-bottom:6px}.heading,.routegrid,.plangrid,.matgrid{display:flex;flex-direction:column;align-items:stretch;gap:18px}.heading{margin-bottom:20px;gap:13px}h2{font-size:clamp(33px,8.9vw,48px);margin-top:10px;line-height:1.06}h3{font-size:24px}
+.route,#lounge,#materials,#plans{padding-block:47px}#keynames{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#keynames button{font-size:13px;min-height:42px;border-bottom:1px solid #ccc0bb}.mapunder{margin-top:4px}.mapunder .textlink{margin:3px 0 0 auto}.spot{width:28px;height:28px;font-size:13px}.spot[aria-pressed=true]{box-shadow:0 0 0 3px #ffffffa1}.detail p,.plancontent p{font-size:15px}.routegrid{gap:9px}.routebuttons{margin-top:6px}.loungegrid{grid-template-columns:1fr 1fr;gap:20px 14px}.loungegrid figure:first-child{grid-column:1/3}.loungegrid figure:not(:first-child) figcaption{font-size:12px}figcaption{font-size:13px;margin-top:7px}.matphoto{margin-top:0;position:relative;top:0}.matgrid{gap:14px}
+#materialsList button{min-height:56px}#materialsList p{font-size:15px;padding-bottom:5px}.footnote{font-size:13px}.planlist{margin:16px 0 14px}.planlist button{font-size:17px;padding-block:12px}.planpic{height:auto;min-height:235px;max-height:590px;padding:0}.planpic img{max-height:580px}.textlink{font-size:14px}#sheetOpen{margin-top:9px}footer p{font-size:13px}footer p+p{font-size:13px}.tools button,.slidepanel span{font-size:14px}.slidepanel{gap:8px}.slidepanel .circle{width:40px;height:40px}}
+@media(max-width:390px){.legend{column-gap:5px}.legend strong{font-size:13px}.legend .circle{width:34px;height:34px}#compare{font-size:11px}.spot{width:24px;height:24px}.head nav{gap:15px}.head nav a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:700px){.hero .copy{order:4}.hero .gallery{order:3}.hero .switch{order:2}.hero .intro{order:1}.legend strong{font-weight:620}.intro h1{font-size:clamp(34px,9.5vw,55px)}.film img{aspect-ratio:1.26}}
+@media(min-width:941px){.intro .lead{max-width:29ch}.hero .copy{max-width:410px}}
+@media(max-width:940px){.heading h2{line-height:1.08}.route .detail{min-width:0}}
+@media(max-width:359px){.legend strong{font-size:12px}.hero .legend>span{font-size:10px}.film{gap:4px}.film button{font-size:10px}.spot{width:24px;height:24px}}
+
+:root[data-tone=S]{--deep:#1d406d;--berry:#265990;--ink:#1d2735;--ash:#515d6b}
+:root[data-tone=S] #materials{background:#152c4b}
+:root[data-tone=S] #materialsList button[aria-expanded=true],:root[data-tone=S] #materials .label{color:#c6ddff}
+nav{gap:clamp(14px,1.8vw,34px)}
+.selections{margin-top:24px;align-self:start;max-width:415px}
+.hero .selections .switch{margin:8px 0 15px}
+.field-title{font-size:13px;font-weight:595;letter-spacing:.015em}
+.tones,.lamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}
+.tones button,.lamps button{display:flex;justify-content:center;align-items:center;font-size:clamp(14px,1.04vw,17px);font-weight:570;gap:8px;line-height:1.2;padding:8px 3px;min-height:46px;border:1px solid var(--line);border-radius:4px}
+.tones button:before{content:'';width:17px;height:17px;flex-shrink:0;border-radius:50%;background:#066b5d}
+.tones [data-tone=S]:before{background:#27559a}
+.tones [aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 .5px var(--deep);background:white}
+.lamps [aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tones button:hover,.lamps button:hover{border-color:var(--deep)}
+.micro{font-size:14px;line-height:1.46;color:var(--ash);margin:11px 0 18px;min-height:3em}
+#choice{padding-top:15px;border-top:1px solid var(--line)}
+.twins{max-width:363px;margin-bottom:24px}
+.signgrid{display:grid;grid-template-columns:1.24fr 1fr;gap:7%;align-items:center;border-top:1px solid var(--line);padding-top:clamp(42px,5vw,86px)}
+.signtype{grid-column:2;grid-row:1;align-self:center;max-width:510px}
+.signgrid figure{grid-column:1;grid-row:1}
+.signgrid h2{margin:17px 0 21px}
+.signtype p:not(.label){color:var(--ash);text-wrap:pretty;font-size:clamp(15px,1.3vw,20px)}
+.lamps{max-width:400px;margin-block:22px}
+.colors{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.colors span{font-size:clamp(11px,.88vw,14px);color:var(--ash);text-align:center;letter-spacing:-.02em}
+.colors span:before{content:'';display:block;height:10px;background:var(--sample);margin-bottom:7px}
+.identity{padding-bottom:clamp(48px,6.6vw,112px)}
+#signpic{aspect-ratio:4/3;width:100%;height:auto}
+@media(min-width:941px){.hero .intro{padding-top:0}.hero h1{font-size:clamp(53px,5.1vw,89px);margin:14px 0 18px}.gallery{align-self:start;position:sticky;top:15px}.hero .copy dl{margin:18px 0 6px;padding-top:15px}}
+@media(min-width:941px) and (max-width:1170px){.hero .lead{display:none}.selections{margin-top:12px}.hero .copy dl{gap:10%}.hero .micro{font-size:13px}.head nav a{font-size:14px}.head .pdf{padding-inline:13px}.signtype .label{font-size:11px}}
+@media(max-width:940px){.hero .selections{width:310px;margin:0}.hero .selections .switch{width:100%;margin:0 0 9px}.hero .tones{margin:0}.selections .field-title,.micro{display:none}.hero .intro{align-self:center}.hero .intro h1{margin-bottom:0}#choice{border:0;padding:0}.signgrid{grid-template-columns:1.12fr 1fr;gap:4%}.signtype h2{font-size:36px;margin-block:15px}.colors span{font-size:10px}.lamps{margin-block:16px}.signtype p:not(.label){font-size:14px}}
+@media(max-width:700px){.hero .selections{order:2;width:100%;max-width:none}.hero .intro{width:100%}.hero .copy{margin-top:2px}.hero .tones button,.lamps button{min-height:44px}.signgrid{display:flex;flex-direction:column;align-items:stretch;gap:19px}.signtype{width:100%;max-width:none}.signtype h2 br{display:none}.signtype h2{font-size:clamp(32px,8.5vw,44px)}.colors{margin-block:2px 6px}.colors span{font-size:clamp(10px,2.7vw,13px)}.lamps,.twins{max-width:none}.head nav{gap:20px}.twins{margin-bottom:15px}}
+@media(max-width:355px){.colors{gap:2px}.colors span{font-size:9px}.hero .tones button,.lamps button{font-size:13px}}
+
+@media(max-width:700px){.head nav{gap:4px;justify-content:space-between}.head nav a{font-size:clamp(11px,3.05vw,14px)}}
+@media(max-width:358px){.head nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0;justify-items:center;padding:3px 0 7px}.head nav a{min-height:32px;font-size:12px}}
+
+
+:root[data-tone=L]{--deep:#413d78;--berry:#534695;--ink:#27253b;--ash:#595567}
+:root[data-tone=L] #materials{background:#292740}
+:root[data-tone=L] #materialsList button[aria-expanded=true],:root[data-tone=L] #materials .label{color:#ffcb98}
+.tones{grid-template-columns:1.07fr 1fr .87fr;gap:6px}
+.tones button{gap:6px;min-width:0;font-size:clamp(13px,1vw,16px)}
+.tones [data-tone=L]:before{background:conic-gradient(#4fc3f7 25%,#ffc629 0 50%,#ff6b7a 0 75%,#9b7bff 0)}
+.tones [data-tone=L][aria-pressed=true]:before{box-shadow:0 0 0 1px #fff,0 0 0 2px #897fb2}
+#seating{margin:4px 0 0;font-size:15px;min-height:40px}
+#seating+ .micro{margin-top:5px}
+.leatherDetails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:35px;padding-top:32px;border-top:1px solid var(--line)}
+.leatherDetails .open{aspect-ratio:4/3}
+.leatherDetails strong{display:block;color:var(--ink);font-weight:620;font-size:clamp(18px,1.55vw,24px);margin-bottom:4px}
+.matbox{width:100%;min-width:0;align-self:start;position:sticky;top:14px}
+.matbox .matphoto{margin:0;top:auto;position:relative;touch-action:pan-y pinch-zoom}
+.mattones{max-width:400px;margin:0 0 14px}
+.mattones button{border-color:#ffffff69}
+.mattones button:before{box-shadow:0 0 0 1px #ffffff83}
+.mattones button[aria-pressed=true]{color:var(--deep);border-color:#fff;box-shadow:none}
+.mattones button:hover{border-color:#fff}
+.matnav{display:flex;align-items:center;gap:10px;padding-block:12px 0}
+#matIndex{margin-right:auto;line-height:1.25;font-size:clamp(14px,1.1vw,17px)}
+.matnav .circle{border-color:#ffffff90}
+[hidden]{display:none!important}
+@media(min-width:941px) and (max-width:1160px),(max-width:980px){
+ .tones button{font-size:13px;gap:5px}
+ .tones button:before{width:15px;height:15px}
+}
+@media(max-width:700px){
+ .leatherDetails{grid-template-columns:1fr;gap:22px;margin-top:24px;padding-top:23px}
+ #seating{margin:5px auto -5px;min-height:44px}
+ .matbox{position:relative;top:0;scroll-margin-top:2px}
+ .mattones{max-width:none;margin-bottom:12px}
+ .matnav{padding-top:10px}
+ #materials .heading{margin-bottom:16px}
+}
+@media(max-width:359px){.tones button{font-size:12px;gap:4px}.tones button:before{width:13px;height:13px}.tones{gap:4px}}
+
+#matOpen,.canvas:not(.enlarge),#heroOpen{touch-action:pan-y pinch-zoom}
+button svg,button svg *{pointer-events:none}
+#matOpen img,#heroOpen img,.canvas img{user-select:none;-webkit-user-drag:none}
+</style><link rel="preload" href="../dofamin-med-r06/B2.webp" as="image"></head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" /></symbol><symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6 M4 17v4h16v-4"/></symbol></svg>
+<a class="skip" href="#tour">Перейти к проекту</a>
+<header><div class="wrap head">
+<a href="#top" class="brand"><img src="../dofamin-med-r06/Color.svg" alt="ДофаминМед. Медицинский центр" width="1156" height="224"></a>
+<nav aria-label="Состав проекта"><a href="#tour">Ресепшен</a><a href="#identity">Вывеска</a><a href="#route">Маршрут</a><a href="#lounge">Зал</a><a href="#materials">Отделка</a><a href="#plans">Планы</a></nav>
+<a href="../dofamin-med-r06/Album.pdf?v=5.3" class="pdf" download="ДофаминМед-05.pdf">Альбом PDF <svg><use href="#down"/></svg></a>
+</div></header>
+<main>
+<section id="tour" class="wrap hero">
+<div class="intro"><p class="label">Интерьер клиники &nbsp; / &nbsp; 05</p>
+<h1>Входная <br>группа</h1>
+<p class="lead">Световая арка отмечает место регистрации. Слева от входа расположен проход в&nbsp;зал ожидания.</p>
+</div>
+<div class="selections">
+<div class="field-title">Положение стойки</div>
+<div class="switch" role="group" aria-label="Расположение стойки">
+<button data-v="A" aria-pressed="false">А · По центру</button><button data-v="B" aria-pressed="true">Б · Слева</button>
+</div>
+<div class="field-title">Обивка и роспись</div>
+<div class="tones" role="group" aria-label="Цветовое решение"><button data-tone="E" aria-pressed="true">Изумруд</button><button data-tone="S" aria-pressed="false">Сапфир</button><button data-tone="L" aria-pressed="false" aria-label="Кожа, четыре цвета">Кожа</button></div>
+<button hidden class="textlink" id="seating">Диваны и стулья <svg><use href="#expand"/></svg></button><p class="micro" id="toneText" aria-live="polite"></p>
+</div>
+<div class="copy">
+<p id="choice" aria-live="polite"></p>
+<dl><div><dt>Площадь</dt><dd>17,6 м²</dd></div><div><dt>Высота по обмеру</dt><dd>2,96 м</dd></div></dl>
+<a class="textlink" href="#route">Смотреть в разрезе <svg class="vertical"><use href="#arr"/></svg></a>
+</div>
+<div class="gallery">
+<div class="heroimg" id="viewer">
+<button class="open" id="heroOpen" aria-label="Увеличить изображение"><img class="big" src="../dofamin-med-r06/B2.webp" id="heroPhoto" alt="Вид на стойку регистрации" width="1080" height="810" fetchpriority="high"><span class="max"><svg><use href="#expand"/></svg></span></button>
+<div id="split" hidden><img alt="Б. Стойка слева" id="rightPhoto"><img alt="А. Стойка по центру" id="leftPhoto"><span class="leftTag">А</span><span class="rightTag">Б</span><span class="bar"><i>↔</i></span><input type="range" min="0" max="100" value="50" aria-label="Сравнить стойки по центру и слева"></div>
+</div>
+<div class="legend"><span id="num">01 / 05</span><strong id="caption" aria-live="polite"></strong><button id="compare" aria-pressed="false">Сравнить А и Б</button><button id="prev" class="circle" aria-label="Предыдущий ракурс"><svg class="left"><use href="#arr"/></svg></button><button id="next" class="circle" aria-label="Следующий ракурс"><svg><use href="#arr"/></svg></button></div>
+<div class="film" role="group" aria-label="Ракурсы"></div>
+</div>
+</section>
+<section class="identity wrap" id="identity">
+<div class="signgrid"><div class="signtype">
+<p class="label">Свет и цвет &nbsp; / &nbsp; Вариант Б</p><h2>Вывеска<br> в арке</h2>
+<p>Объёмные буквы закреплены на стене над мониторами. Свет направлен назад. По краям букв появляется мягкий ореол, а лицевая сторона сохраняет цвет.</p>
+<div class="lamps" role="group" aria-label="Подсветка букв"><button data-lit="0" aria-pressed="false">Без подсветки</button><button data-lit="1" aria-pressed="true">С подсветкой</button></div>
+<div class="colors" aria-label="Фирменная палитра">
+<span style="--sample:#9b7bff">Фиолетовый</span><span style="--sample:#ff6b7a">Коралловый</span><span style="--sample:#ffc629">Солнечный</span><span style="--sample:#4fc3f7">Голубой</span></div>
+</div><figure><button class="open" id="signOpen" aria-label="Рассмотреть буквы и подсветку"><img id="signpic" src="../dofamin-med-r06/B5.webp" width="896" height="672" loading="lazy" alt="Настенная вывеска с подсветкой"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption id="lightText" aria-live="polite">Подсветка за буквами включена.</figcaption></figure></div>
+</section>
+<section class="route" id="route"><div class="wrap">
+<div class="heading"><div><p class="label">01 &nbsp; / &nbsp; Пространство</p><h2>Путь посетителя</h2></div><p>Выберите точку на модели, чтобы рассмотреть зону. Для обзора снят потолок, часть стен и&nbsp;шкафа показана в разрезе.</p></div>
+<div class="routegrid">
+<div><div class="map"><img src="../dofamin-med-r06/MapB.webp" id="mapView" alt="Общий вид входной группы и соседнего зала сверху" width="1120" height="896" loading="lazy"><div id="markers"></div></div>
+<div class="mapunder"><div id="keynames"></div><button id="mapOpen" class="textlink">Крупнее <svg><use href="#expand"/></svg></button></div></div>
+<div class="detail"><button class="open" id="pointOpen" aria-label="Увеличить вид зоны"><img alt="" id="pointPic" loading="lazy" width="840" height="630"><span class="max"><svg><use href="#expand"/></svg></span></button>
+<div id="pointText" aria-live="polite"></div><div class="routebuttons"><button class="textlink" id="advance">Дальше по маршруту <svg><use href="#arr"/></svg></button></div></div>
+</div></div></section>
+<section class="wrap" id="lounge">
+<div class="heading"><div><p class="label">02 &nbsp; / &nbsp; Соседний зал · 28 м²</p><h2>Ожидание и кофе</h2></div><p id="loungeCopy">Четыре кресла у окна и банкетка у экрана обиты одним материалом. У кофейной стойки тёплый шпон и роспись в оттенках карамели.</p></div>
+<div class="tones twins" role="group" aria-label="Обивка в зале ожидания"><button data-tone="E" aria-pressed="true">Изумруд</button><button data-tone="S" aria-pressed="false">Сапфир</button><button data-tone="L" aria-pressed="false" aria-label="Кожа, четыре цвета">Кожа</button></div><div class="loungegrid">
+<figure><button class="open" data-large="Coffee" aria-label="Открыть зал ожидания"><img src="../dofamin-med-r06/Coffee.webp" loading="lazy" width="1080" height="810" alt="Место у окна и проход к ресепшену"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption>Из зала видны гардероб и проход к ресепшену.</figcaption></figure>
+<figure><button class="open" data-large="Window" aria-label="Открыть зону у экрана"><img src="../dofamin-med-r06/Window.webp" loading="lazy" width="840" height="630" alt="Вид от прохода на окно, столик и банкетку"></button><figcaption>У окна две независимые рулонные шторы.</figcaption></figure>
+<figure><button class="open" data-large="Bar" aria-label="Открыть кофейную стойку"><img src="../dofamin-med-r06/Bar.webp" loading="lazy" width="840" height="630" alt="Кофемашина и закрытая витрина"></button><figcaption>Витрина и кофемашина на одной столешнице.</figcaption></figure>
+</div>
+<div class="leatherDetails" hidden>
+<figure><button class="open" data-large="Sofa" aria-label="Увеличить. Диван у экрана"><img width="960" height="720" loading="lazy" alt="Диван у экрана"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption><strong>Диван у экрана</strong>Рельефная спинка и подлокотники цвета ириса обрамляют голубые подушки.</figcaption></figure>
+<figure><button class="open" data-large="Chair" aria-label="Увеличить. Коралловый стул"><img width="960" height="720" loading="lazy" alt="Коралловый стул"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption><strong>Коралловый стул</strong>Спинка огибает сиденье. Под ней остаётся просвет, а по верхней кромке идёт солнечный кант.</figcaption></figure>
+<figure><button class="open" data-large="B6" aria-label="Увеличить. Диван у зеркала"><img width="960" height="720" loading="lazy" alt="Диван у зеркала"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption><strong>Диван у зеркала</strong>У гардероба повторяются цвет и ритм спинки большого дивана.</figcaption></figure>
+</div></section>
+<section id="materials"><div class="wrap">
+<div class="heading"><div><p class="label">03 &nbsp; / &nbsp; Палитра и уход</p><h2>Фактуры вблизи</h2></div><p>Кремовая фактура стен, тонкие стыки кварцвинила и мелкое зерно обивки. Листайте фото или выберите материал в списке. Три варианта обивки можно сравнить здесь же.</p></div>
+<div class="matgrid"><div class="matbox">
+<div class="tones mattones" role="group" aria-label="Сравнить обивку"><button data-tone="E" aria-pressed="true">Изумруд</button><button data-tone="S" aria-pressed="false">Сапфир</button><button data-tone="L" aria-pressed="false" aria-label="Кожа, четыре цвета">Кожа</button></div>
+<div class="matphoto">
+<button class="open" id="matOpen" aria-label="Рассмотреть материал"><img id="matPic" width="840" height="630" loading="lazy" alt=""><span class="max"><svg><use href="#expand"/></svg></span></button>
+<aside id="callout" aria-hidden="true"></aside></div>
+<div class="matnav"><span id="matIndex" aria-live="polite"></span><button class="circle" id="matPrev" aria-label="Предыдущий материал"><svg class="left"><use href="#arr"/></svg></button><button class="circle" id="matNext" aria-label="Следующий материал"><svg><use href="#arr"/></svg></button></div></div>
+<div id="materialsList" role="group" aria-label="Материалы и рекомендации по уходу"></div></div>
+<p class="footnote">Указаны свойства для подбора материалов. Перед закупкой нужны образцы и подтверждение производителя по уходу и совместимости с применяемыми средствами.</p>
+</div></section>
+<section class="wrap" id="plans">
+<div class="heading"><div><p class="label">04 &nbsp; / &nbsp; Планировка</p><h2>Привязки и размеры</h2></div><p>Для сравнения сохранены обе расстановки. На схеме клиники показано, как входная группа связана с кабинетами.</p></div>
+<div class="plangrid"><div class="plancontent"><div class="switch" role="group" aria-label="План стойки"><button data-v="A" aria-pressed="true">А · По центру</button><button data-v="B" aria-pressed="false">Б · Слева</button></div>
+<div class="planlist" role="group" aria-label="Показать лист"><button data-plan="Plan" aria-pressed="true">Входная группа</button><button data-plan="Power">Розетки и сеть</button><button data-plan="Clinic">Клиника целиком</button></div>
+<div id="planInfo" aria-live="polite"></div>
+<button class="textlink" id="sheetOpen">Развернуть план <svg><use href="#expand"/></svg></button>
+</div><button class="open planpic" id="planOpen" aria-label="Развернуть план"><img src="../dofamin-med-r06/Plan-B.svg" id="drawing" alt="Входная группа" loading="lazy"></button></div>
+</section>
+</main>
+<footer><div class="wrap"><p>ДофаминМед &nbsp; / &nbsp; 3D-концепция 05</p><p>Эскиз для согласования. Перед реализацией нужны обмеры, проверка проходов и рабочая документация.</p><a class="textlink" href="#top">Наверх <svg class="up"><use href="#arr"/></svg></a></div></footer>
+<dialog id="zoom" aria-label="Полноэкранный просмотр"><div class="tools"><button id="dismiss" aria-label="Закрыть">Закрыть &nbsp; ×</button><button id="scale" aria-pressed="false">Увеличить &nbsp; +</button></div><div class="canvas"><img alt="" id="full"></div><div class="slidepanel"><button class="circle" id="back" aria-label="Предыдущее изображение"><svg class="left"><use href="#arr"/></svg></button><span id="zoomcap" aria-live="polite"></span><button class="circle" id="forward" aria-label="Следующее изображение"><svg><use href="#arr"/></svg></button></div></dialog>
+<script>'use strict';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const settings={A:'На стене за стойкой только роспись. Справа поднимается часть столешницы и открывается створка для прохода сотрудников.',B:'Название видно от входа над мониторами. На фасаде стойки осталась тонкая вставка цвета шампанского. Справа проход шириной 810 мм.'};
+const pos={A:'Стойка по центру',B:'Стойка слева'};
+const labels=['Стойка','Вход','Сбоку','Проход','Вывеска'];
+const titles=['Вид спереди','От входа','Стойка сбоку','Проход в зал','Вывеска'];
+const routes=[
+ ['Бахилы','Бахилы и гигиена',50,65,'Shoes','Из светлой консоли слева от входа виден край бахил цвета фуксии. Справа от него отдельная урна с клапаном. Над консолью расположен дозатор с лотком.'],
+ ['Гардероб','Гардероб и банкетка',75,68,'B6','Раздвижные двери шкафа оставляют проход свободным. Напротив консоли с бахилами можно присесть на банкетку длиной 1,6 м. Над ней круглое зеркало.'],
+ ['Регистрация','Регистрация',69,43,'Desk','Две рабочие станции, место для подписи документов и терминал оплаты. Высота столешницы со стороны посетителя 900 мм.'],
+ ['Проход','Проход к кабинетам',52,51,'B4','Световая линия огибает верхние углы и спускается по бокам проёма. Между ней и металлической кромкой проходит эмалевый кант в тон консоли.'],
+ ['Ожидание','Места у окна',26,54,'Window','Четыре одинаковых кресла и два стола у окна. Вдоль стены напротив прохода расположена мягкая скамья. Свет с улицы регулируют две рулонные шторы.'],
+ ['Кофе','Кофейная стойка',38,67,'Bar','Кофемашина и закрытая витрина собраны на общей тумбе рядом с окном. Столешницу можно протереть после использования. Запас посуды хранится за фасадами.']
+];
+const mats=[
+ ['Стены и роспись','Обои с фактурой кремовой шпаклёвки','B5','#d6bfaa','Мелкий рельеф обоев виден сквозь полупрозрачные слои росписи. Для влажной уборки подбираем моющееся покрытие и проверяем образец с нанесённым рисунком.'],
+ ['Пол','Кварцвинил под камень','Stone','#ad9b89','Прямоугольные плашки 329 × 659 мм идут вдоль входного зала. Спокойный рисунок известняка переходит через проём в соседнюю комнату. Для подбора важны плотные стыки и возможность влажной уборки.'],
+ ['Потолок и свет','Armstrong · модуль 600 × 600 мм','Ceiling','#e6e1d9','В сетку подвесного потолка встроены световые панели Armstrong. Для кассет предусмотрена моющаяся поверхность. По краю проходит тёплая подсветка. Оттенок кассет и степень матовости проверяем под тем же светом.'],
+ ['Окна и шторы','Моющиеся рамы и рулонные шторы','Window','#b6cfd9','Для окна предложены гладкие рамы и подоконник без открытых пор. Для каждой створки предусмотрена отдельная рулонная штора с полотном для влажной протирки. Шторы поднимаются для мытья стекла.'],
+ ['Обивка','Винил с мелкими вкраплениями','Fabric','#086854','Один насыщенный оттенок на банкетках, креслах и стульях. Скруглённые подушки с тонким кантом. Подбираем обивку с мелким зерном и поверхностью, которую можно протирать.'],
+ ['Стойка и вставка','Белый композит и металл','A5','#fffdf9','Белый композит огибает углы стойки. Вдоль фасада идёт тонкая металлическая вставка. В варианте А она разделена по линии открывания правой секции.']
+];
+let tone='E',lit=true,v='B',view=0,zone=0,midx=0,layer='Plan',compare=false;
+const fmt=i=>String(i+1).padStart(2,'0'),path=n=>'../dofamin-med-r06/'+(n.endsWith('.svg')?n:((tone!=='E'&&!['Stone','Ceiling'].includes(n))?(n.startsWith('Map')?'Map'+tone+n.slice(3):tone+n):n)+'.webp'),idxs=[2,1,3,4,5];
+const pic=(x=v,i=view)=>i===3?'B4':x+idxs[i],routePic=i=>i===2?v+'2':routes[i][4];
+const setImg=(el,id,alt)=>{let url=path(id);if(el.getAttribute('src')!==url){el.src=url;if(el.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.55},{opacity:1}],{duration:245})}el.alt=alt};
+const press=(s,fn)=>$$(s).forEach((el,i)=>el.setAttribute('aria-pressed',String(fn(el,i))));
+const make=(place,text,props,click)=>{let e=document.createElement('button');e.textContent=text;for(let k in props)e.setAttribute(k,props[k]);e.onclick=click;$(place).append(e);return e};
+const targetName=()=>layer==='Clinic'?'Clinic.svg':layer+'-'+v+'.svg';
+function moveSlide(d){view=(view+d+labels.length)%labels.length;showHero()}
+function showHero(){
+ const single=view===3||view===4;if(single)compare=false;
+ $('#compare').hidden=single;$('#compare').setAttribute('aria-pressed',String(compare));$('#compare').textContent=compare?'Один вид':'Сравнить А и Б';
+ labels[4]=v==='A'?'Фасад':'Вывеска';titles[4]=v==='A'?'Деталь стойки':'Вывеска';const last=$('.film button:last-child');last.lastChild.nodeValue=labels[4];last.setAttribute('aria-label',titles[4]);$('#num').textContent=fmt(view)+' / 05';$('#caption').textContent=titles[view];
+ $('#split').hidden=!compare;$('#heroOpen').hidden=compare;
+ setImg($('#heroPhoto'),pic(),titles[view]+'. '+pos[v]);
+ if(!single){$('#leftPhoto').src=path(pic('A'));$('#rightPhoto').src=path(pic('B'))}
+ $$('.film button').forEach((bt,i)=>{bt.querySelector('img').src=path(pic(v,i))});
+ press('.film button',(_,i)=>i===view)
+}
+labels.forEach((s,i)=>{const bt=make('.film',s,{'aria-label':titles[i]},()=>{view=i;showHero()});const img=new Image();img.alt='';bt.prepend(img)});
+$('#prev').onclick=()=>moveSlide(-1);$('#next').onclick=()=>moveSlide(1);
+$('#compare').onclick=()=>{compare=!compare;if(compare){$('#split input').value='50';$('#split').style.setProperty('--x','50%')}showHero();if(compare)$('#split input').focus({preventScroll:true})};
+$('#split input').oninput=e=>$('#split').style.setProperty('--x',e.target.value+'%');
+function showRoute(){
+ const t=routes[zone];setImg($('#mapView'),'Map'+v,'Разрез. '+pos[v]);setImg($('#pointPic'),routePic(zone),t[1]);
+ $('#pointText').innerHTML='<h3><span>'+fmt(zone)+'</span>'+t[1]+'</h3><p>'+t[5]+(zone===2?' '+settings[v]:'')+'</p>';
+ press('#markers button',(_,i)=>i===zone);press('#keynames button',(_,i)=>i===zone);
+ $('#advance').firstChild.nodeValue=zone===5?'К началу маршрута ':'Дальше по маршруту ';
+ $('#markers').children[2].style.left=(v==='A'?71:68)+'%';
+}
+routes.forEach(([s,title,x,y],i)=>{
+ const click=()=>{zone=i;showRoute();if(innerWidth<701)$('#pointOpen').scrollIntoView({block:'start'})};
+ const pt=make('#markers',i+1,{'aria-label':title,title,'class':'spot'},click);pt.style.cssText='left:'+x+'%;top:'+y+'%';
+ make('#keynames',fmt(i)+'  '+s,{},click)
+});
+$('#advance').onclick=()=>{zone=(zone+1)%6;showRoute();if(innerWidth<701)$('#pointOpen').scrollIntoView({block:'start'})};
+mats.forEach(([name,call,pic,color,detail],i)=>{
+ const sec=document.createElement('section');sec.id='mat'+i;$('#materialsList').append(sec);
+ const btn=make('#mat'+i,name,{'aria-expanded':String(i===0),'aria-controls':'txt'+i},()=>{midx=i;showMat();const box=$('.matbox');if(innerWidth<701&&(box.getBoundingClientRect().top<-10||box.getBoundingClientRect().bottom>innerHeight))box.scrollIntoView({block:'start'})});
+ const chip=document.createElement('i');chip.className='sample';chip.style.backgroundColor=color;btn.prepend(chip);
+ const desc=document.createElement('p');desc.id='txt'+i;desc.textContent=detail;sec.append(desc);
+});
+function showMat(){
+ const [name,call,img]=mats[midx];
+ $('#matIndex').textContent=fmt(midx)+' / 06   ·   '+name;
+ $('#matOpen').setAttribute('aria-label','Увеличить. '+call);
+ setImg($('#matPic'),img,name+'. '+call);$('#callout').textContent=call;
+ $$('#materialsList button').forEach((el,i)=>{el.setAttribute('aria-expanded',String(i===midx));el.nextElementSibling.hidden=i!==midx})
+}
+function stepMat(d){midx=(midx+d+mats.length)%mats.length;showMat()}
+$('#matNext').onclick=()=>stepMat(1);
+$('#matPrev').onclick=()=>stepMat(-1);
+$('#matOpen').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepMat(e.key==='ArrowRight'?1:-1)}};
+gesture($('#matOpen'),stepMat);
+function showPlan(){
+ const words=layer==='Plan'?[v==='A'?'Справа у стойки откидная секция шириной 450 мм. При открытой секции от неподвижной части до стены остаётся 885 мм. Механизм нужно согласовать с изготовителем.':'Стойка сдвинута влево. Справа проход шириной 810 мм остаётся открытым.','Цифры на листе обозначают бахилы, шкаф, банкетку, стойку и проход в соседний зал.']:layer==='Power'?['Для каждого рабочего места предусмотрены четыре розетки и сетевой порт. На правой стене отмечена сервисная пара, за стойкой вывод для арки.','Это эскиз расположения точек. Питание подсветки по периметру и подключение оборудования уточняются в рабочем проекте.']:['Вход ведёт в зону регистрации. Слева расположен зал ожидания с кофе, за ним коридор к кабинетам. Педиатрия занимает отдельное помещение.','На общей схеме показан вариант А. Выбор стойки меняет только входную группу.'];
+ $('#planInfo').innerHTML=words.map(t=>'<p>'+t+'</p>').join('');
+ press('[data-plan]',bt=>bt.dataset.plan===layer);
+ setImg($('#drawing'),targetName(),$('.planlist [aria-pressed=true]').textContent);
+ $('.plancontent .switch').hidden=layer==='Clinic'
+}
+function select(a){
+ v=a;compare=false;press('[data-v]',e=>e.dataset.v===v);$('#choice').textContent=settings[v];showHero();showRoute();showPlan()
+}
+$$('[data-v]').forEach(e=>e.onclick=()=>select(e.dataset.v));$$('[data-plan]').forEach(e=>e.onclick=()=>{layer=e.dataset.plan;showPlan()});
+const modal=$('#zoom');let set=[],current=0;
+function scale(on){
+ $('.canvas').classList.toggle('enlarge',on);$('#scale').setAttribute('aria-pressed',String(on));$('#scale').textContent=on?'Уместить  −':'Увеличить  +';
+ const target=$('.canvas');requestAnimationFrame(()=>{target.scrollLeft=(target.scrollWidth-target.clientWidth)/2;target.scrollTop=(target.scrollHeight-target.clientHeight)/2})
+}
+function slide(by){
+ current=(current+by+set.length)%set.length;const [pic,title]=set[current];
+ setImg($('#full'),pic,title);$('.canvas').classList.toggle('sheet',pic.endsWith('.svg'));$('#zoomcap').textContent=title;
+ $('#back').hidden=$('#forward').hidden=set.length===1;scale(false)
+}
+function openSet(arr,i=0){set=arr;current=i;modal.showModal();slide(0)}
+$('#heroOpen').onclick=()=>openSet(titles.map((title,i)=>[pic(v,i),title+' · '+pos[v]]),view);
+$('#mapOpen').onclick=()=>openSet([['MapA','А · Стойка по центру'],['MapB','Б · Стойка слева']],v==='A'?0:1);
+$('#pointOpen').onclick=()=>openSet(routes.map((r,i)=>[routePic(i),r[1]]),zone);
+$('#matOpen').onclick=()=>{modal.dataset.series='materials';openSet(mats.map(m=>[m[2],m[1]]),midx)};
+modal.addEventListener('close',()=>{if(modal.dataset.series==='materials'){midx=current;showMat();delete modal.dataset.series}});
+const loungeSet=()=>$$('[data-large]').filter(x=>!x.closest('[hidden]')).map(x=>[x.dataset.large,x.querySelector('img').alt]);
+$$('[data-large]').forEach((e,i)=>e.onclick=()=>openSet(loungeSet(),i));
+$('#seating').onclick=()=>openSet([['Sofa','Диван у экрана'],['Chair','Коралловый стул'],['B6','Диван у зеркала'],['Fabric','Кожа и кант'],['B4','Эмаль и свет в проёме'],['Window','Места у окна']]);
+$('#sheetOpen').onclick=$('#planOpen').onclick=()=>openSet([[targetName(),$('#drawing').alt]]);
+$('#dismiss').onclick=()=>modal.close();$('#scale').onclick=$('#full').onclick=()=>scale(!$('.canvas').classList.contains('enlarge'));
+$('#back').onclick=()=>slide(-1);$('#forward').onclick=()=>slide(1);
+document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.matches('input'))return;
+ const d=e.key==='ArrowRight'?1:-1;
+ if(modal.open)slide(d);else if(e.target.closest('.gallery'))moveSlide(d)
+});
+function gesture(el,handler){let x,y;
+ el.addEventListener('touchstart',ev=>{if(ev.touches.length!==1){x=null;return}x=ev.touches[0].clientX;y=ev.touches[0].clientY},{passive:true});
+ el.addEventListener('touchend',ev=>{if(x==null||el.classList.contains('enlarge'))return;
+ let dx=ev.changedTouches[0].clientX-x,dy=ev.changedTouches[0].clientY-y;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)handler(dx>0?-1:1);x=null},{passive:true})}
+gesture($('#heroOpen'),moveSlide);gesture($('.canvas'),slide);
+function setLamp(on){
+ lit=on;press('[data-lit]',e=>e.dataset.lit===String(+on));
+ setImg($('#signpic'),on?'B5':'Off',on?'Вывеска с подсветкой':'Вывеска без подсветки');
+ $('#lightText').textContent=on?'Свет за буквами включён. Контуры подсвечены на кремовой стене.':'Свет за буквами выключен. На стене видны тени объёмных букв.';
+}
+$$('[data-lit]').forEach(e=>e.onclick=()=>setLamp(e.dataset.lit==='1'));
+$('#signOpen').onclick=()=>openSet([['Off','Вывеска без подсветки'],['B5','Вывеска с подсветкой']],lit?1:0);
+const loungeText=$('#loungeCopy').textContent,oldRoute=routes.map(a=>[...a]),vinylNote=mats[4][4];
+function changeTone(t){
+ tone=t;document.documentElement.dataset.tone=t;
+ press('button[data-tone]',e=>e.dataset.tone===tone);
+ $('#toneText').textContent=t==='L'?'Голубая кожа и рельефная спинка цвета ириса. У коралловых стульев солнечный кант. Все четыре оттенка встречаются на своде арки.':t==='E'?'В центре росписи фиолетовый и голубой переходят в коралловый и солнечный жёлтый.':'Широкие полупрозрачные волны пересекаются. Сквозь цвет видна кремовая фактура стены.';
+ const leather=t==='L';
+ $('#seating').hidden=$('.leatherDetails').hidden=!leather;
+ $('#loungeCopy').textContent=leather?'У двух столиков стоят четыре коралловых стула с открытой спинкой. За ними кожаный диван с мягкими подлокотниками. Обивка повторяет цвета арки.':loungeText;
+ routes[1][1]=leather?'Гардероб и диван':oldRoute[1][1];
+ routes[1][5]=leather?'На кожаном диване длиной 1,6 м удобно переобуться у входа. За ним круглое зеркало, справа шкаф со сдвижными дверцами.':oldRoute[1][5];
+ routes[3][5]=leather?'Левый и правый углы проёма скруглены по-разному. По внутренней кромке проходит тёплый свет. На эмали голубой переходит в фиолетовый, солнечный и коралловый.':oldRoute[3][5];
+ routes[4][5]=leather?'Вдоль стены стоит диван с рельефной спинкой. У двух столиков четыре одинаковых коралловых стула на тонких опорах.':oldRoute[4][5];
+ $('#markers').children[1].setAttribute('aria-label',routes[1][1]);$('#markers').children[1].title=routes[1][1];
+ const win=$('[data-large=Window] img');win.alt=leather?'Стулья у окна и кожаный диван':'Вид от прохода на окно, столик и банкетку';
+ $$('#lounge [data-large]').forEach(b=>{let i=b.querySelector('img');if(!b.closest('[hidden]'))setImg(i,b.dataset.large,i.alt)});
+ mats[4][4]=leather?'На подушках диванов голубая кожа, на рельефных спинках оттенок ириса. Коралловые стулья отделаны жёлтым кантом. До заказа проверяем на образце, как кожа, швы и кант переносят уборку средствами клиники.':vinylNote;
+ $('#txt4').textContent=mats[4][4];
+ $('#mat4 i').style.backgroundColor=leather?'#6a56b3':t==='E'?'#066b5d':'#26569c';
+ mats[4][1]=leather?'Кожа · четыре цвета':(t==='E'?'Изумрудный':'Синий')+' винил с вкраплениями';
+ showHero();showRoute();showMat();setLamp(lit)
+}
+$$('button[data-tone]').forEach(e=>e.onclick=()=>{if(e.closest('.mattones'))midx=4;changeTone(e.dataset.tone)});
+const initial=new URLSearchParams(location.search);
+const requested=initial.get('layout')==='a'?'A':'B';
+lit=initial.get('sign')!=='day';
+select(requested);
+changeTone(initial.get('finish')==='leather'?'L':initial.get('finish')==='blue'?'S':'E');
+function saveSelection(){
+ if(!/^https?:$/.test(location.protocol))return;
+ const url=new URL(location.href);
+ for(const [key,value] of [['layout',v==='A'?'a':''],['finish',tone==='L'?'leather':tone==='S'?'blue':''],['sign',lit?'':'day']]){
+    if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)
+ }
+ history.replaceState(null,'',url);
+}
+for (const el of document.querySelectorAll('[data-v],button[data-tone],[data-lit]'))el.addEventListener('click',saveSelection);
+
+
+
+// A browser can suppress the click immediately after a fast swipe.
+// Accept a stationary single finger on the same control and consume its synthetic click.
+for(const button of $$('.matnav button,.mattones button,#back,#forward,#dismiss,#scale,#matOpen')){
+ let start=null;
+ button.addEventListener('touchstart',ev=>{start=ev.touches.length===1?ev.touches[0]:null},{passive:true});
+ button.addEventListener('touchcancel',()=>{start=null},{passive:true});
+ button.addEventListener('touchmove',ev=>{
+   if(!start||ev.touches.length!==1||Math.hypot(ev.touches[0].clientX-start.clientX,ev.touches[0].clientY-start.clientY)>9)start=null
+ },{passive:true});
+ button.addEventListener('touchend',ev=>{
+   const begin=start;start=null;
+   if(!begin||ev.touches.length||!ev.cancelable||ev.defaultPrevented)return;
+   const end=ev.changedTouches[0];
+   if(begin.identifier===end.identifier&&Math.hypot(end.clientX-begin.clientX,end.clientY-begin.clientY)<9&&button.contains(document.elementFromPoint(end.clientX,end.clientY))){
+     ev.preventDefault();button.focus({preventScroll:true});button.click()
+   }
+ },{passive:false});
+}
+</script></body></html>
+
+
