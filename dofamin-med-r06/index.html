@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДофаминМед · Входная группа и зал ожидания</title>
+<meta property="og:title" content="ДофаминМед · Входная группа и зал ожидания">
+<meta property="og:description" content="Две расстановки, три варианта отделки и сравнение подсветки вывески.">
+<meta property="og:image" content="https://didigood0401.github.io/dofamin-med-r06/LWindow.webp">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fbf8f3">
+<meta name="description" content="ДофаминМед. Два варианта стойки регистрации, зал ожидания, отделка и планы помещений.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=5.3"><link rel="preload" href="B2.webp" as="image"><script defer src="app.js?v=5.3"></script></head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" /></symbol><symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6 M4 17v4h16v-4"/></symbol></svg>
+<a class="skip" href="#tour">Перейти к проекту</a>
+<header><div class="wrap head">
+<a href="#top" class="brand"><img src="Color.svg" alt="ДофаминМед. Медицинский центр" width="1156" height="224"></a>
+<nav aria-label="Состав проекта"><a href="#tour">Ресепшен</a><a href="#identity">Вывеска</a><a href="#route">Маршрут</a><a href="#lounge">Зал</a><a href="#materials">Отделка</a><a href="#plans">Планы</a></nav>
+<a href="Album.pdf?v=5.3" class="pdf" download="ДофаминМед-05.pdf">Альбом PDF <svg><use href="#down"/></svg></a>
+</div></header>
+<main>
+<section id="tour" class="wrap hero">
+<div class="intro"><p class="label">Интерьер клиники &nbsp; / &nbsp; 05</p>
+<h1>Входная <br>группа</h1>
+<p class="lead">Световая арка отмечает место регистрации. Слева от входа расположен проход в&nbsp;зал ожидания.</p>
+</div>
+<div class="selections">
+<div class="field-title">Положение стойки</div>
+<div class="switch" role="group" aria-label="Расположение стойки">
+<button data-v="A" aria-pressed="false">А · По центру</button><button data-v="B" aria-pressed="true">Б · Слева</button>
+</div>
+<div class="field-title">Обивка и роспись</div>
+<div class="tones" role="group" aria-label="Цветовое решение"><button data-tone="E" aria-pressed="true">Изумруд</button><button data-tone="S" aria-pressed="false">Сапфир</button><button data-tone="L" aria-pressed="false" aria-label="Кожа, четыре цвета">Кожа</button></div>
+<button hidden class="textlink" id="seating">Диваны и стулья <svg><use href="#expand"/></svg></button><p class="micro" id="toneText" aria-live="polite"></p>
+</div>
+<div class="copy">
+<p id="choice" aria-live="polite"></p>
+<dl><div><dt>Площадь</dt><dd>17,6 м²</dd></div><div><dt>Высота по обмеру</dt><dd>2,96 м</dd></div></dl>
+<a class="textlink" href="#route">Смотреть в разрезе <svg class="vertical"><use href="#arr"/></svg></a>
+</div>
+<div class="gallery">
+<div class="heroimg" id="viewer">
+<button class="open" id="heroOpen" aria-label="Увеличить изображение"><img class="big" src="B2.webp" id="heroPhoto" alt="Вид на стойку регистрации" width="1080" height="810" fetchpriority="high"><span class="max"><svg><use href="#expand"/></svg></span></button>
+<div id="split" hidden><img alt="Б. Стойка слева" id="rightPhoto"><img alt="А. Стойка по центру" id="leftPhoto"><span class="leftTag">А</span><span class="rightTag">Б</span><span class="bar"><i>↔</i></span><input type="range" min="0" max="100" value="50" aria-label="Сравнить стойки по центру и слева"></div>
+</div>
+<div class="legend"><span id="num">01 / 05</span><strong id="caption" aria-live="polite"></strong><button id="compare" aria-pressed="false">Сравнить А и Б</button><button id="prev" class="circle" aria-label="Предыдущий ракурс"><svg class="left"><use href="#arr"/></svg></button><button id="next" class="circle" aria-label="Следующий ракурс"><svg><use href="#arr"/></svg></button></div>
+<div class="film" role="group" aria-label="Ракурсы"></div>
+</div>
+</section>
+<section class="identity wrap" id="identity">
+<div class="signgrid"><div class="signtype">
+<p class="label">Свет и цвет &nbsp; / &nbsp; Вариант Б</p><h2>Вывеска<br> в арке</h2>
+<p>Объёмные буквы закреплены на стене над мониторами. Свет направлен назад. По краям букв появляется мягкий ореол, а лицевая сторона сохраняет цвет.</p>
+<div class="lamps" role="group" aria-label="Подсветка букв"><button data-lit="0" aria-pressed="false">Без подсветки</button><button data-lit="1" aria-pressed="true">С подсветкой</button></div>
+<div class="colors" aria-label="Фирменная палитра">
+<span style="--sample:#9b7bff">Фиолетовый</span><span style="--sample:#ff6b7a">Коралловый</span><span style="--sample:#ffc629">Солнечный</span><span style="--sample:#4fc3f7">Голубой</span></div>
+</div><figure><button class="open" id="signOpen" aria-label="Рассмотреть буквы и подсветку"><img id="signpic" src="B5.webp" width="896" height="672" loading="lazy" alt="Настенная вывеска с подсветкой"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption id="lightText" aria-live="polite">Подсветка за буквами включена.</figcaption></figure></div>
+</section>
+<section class="route" id="route"><div class="wrap">
+<div class="heading"><div><p class="label">01 &nbsp; / &nbsp; Пространство</p><h2>Путь посетителя</h2></div><p>Выберите точку на модели, чтобы рассмотреть зону. Для обзора снят потолок, часть стен и&nbsp;шкафа показана в разрезе.</p></div>
+<div class="routegrid">
+<div><div class="map"><img src="MapB.webp" id="mapView" alt="Общий вид входной группы и соседнего зала сверху" width="1120" height="896" loading="lazy"><div id="markers"></div></div>
+<div class="mapunder"><div id="keynames"></div><button id="mapOpen" class="textlink">Крупнее <svg><use href="#expand"/></svg></button></div></div>
+<div class="detail"><button class="open" id="pointOpen" aria-label="Увеличить вид зоны"><img alt="" id="pointPic" loading="lazy" width="840" height="630"><span class="max"><svg><use href="#expand"/></svg></span></button>
+<div id="pointText" aria-live="polite"></div><div class="routebuttons"><button class="textlink" id="advance">Дальше по маршруту <svg><use href="#arr"/></svg></button></div></div>
+</div></div></section>
+<section class="wrap" id="lounge">
+<div class="heading"><div><p class="label">02 &nbsp; / &nbsp; Соседний зал · 28 м²</p><h2>Ожидание и кофе</h2></div><p id="loungeCopy">Четыре кресла у окна и банкетка у экрана обиты одним материалом. У кофейной стойки тёплый шпон и роспись в оттенках карамели.</p></div>
+<div class="tones twins" role="group" aria-label="Обивка в зале ожидания"><button data-tone="E" aria-pressed="true">Изумруд</button><button data-tone="S" aria-pressed="false">Сапфир</button><button data-tone="L" aria-pressed="false" aria-label="Кожа, четыре цвета">Кожа</button></div><div class="loungegrid">
+<figure><button class="open" data-large="Coffee" aria-label="Открыть зал ожидания"><img src="Coffee.webp" loading="lazy" width="1080" height="810" alt="Место у окна и проход к ресепшену"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption>Из зала видны гардероб и проход к ресепшену.</figcaption></figure>
+<figure><button class="open" data-large="Window" aria-label="Открыть зону у экрана"><img src="Window.webp" loading="lazy" width="840" height="630" alt="Вид от прохода на окно, столик и банкетку"></button><figcaption>У окна две независимые рулонные шторы.</figcaption></figure>
+<figure><button class="open" data-large="Bar" aria-label="Открыть кофейную стойку"><img src="Bar.webp" loading="lazy" width="840" height="630" alt="Кофемашина и закрытая витрина"></button><figcaption>Витрина и кофемашина на одной столешнице.</figcaption></figure>
+</div>
+<div class="leatherDetails" hidden>
+<figure><button class="open" data-large="Sofa" aria-label="Увеличить. Диван у экрана"><img width="960" height="720" loading="lazy" alt="Диван у экрана"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption><strong>Диван у экрана</strong>Рельефная спинка и подлокотники цвета ириса обрамляют голубые подушки.</figcaption></figure>
+<figure><button class="open" data-large="Chair" aria-label="Увеличить. Коралловый стул"><img width="960" height="720" loading="lazy" alt="Коралловый стул"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption><strong>Коралловый стул</strong>Спинка огибает сиденье. Под ней остаётся просвет, а по верхней кромке идёт солнечный кант.</figcaption></figure>
+<figure><button class="open" data-large="B6" aria-label="Увеличить. Диван у зеркала"><img width="960" height="720" loading="lazy" alt="Диван у зеркала"><span class="max"><svg><use href="#expand"/></svg></span></button><figcaption><strong>Диван у зеркала</strong>У гардероба повторяются цвет и ритм спинки большого дивана.</figcaption></figure>
+</div></section>
+<section id="materials"><div class="wrap">
+<div class="heading"><div><p class="label">03 &nbsp; / &nbsp; Палитра и уход</p><h2>Фактуры вблизи</h2></div><p>Кремовая фактура стен, тонкие стыки кварцвинила и мелкое зерно обивки. Листайте фото или выберите материал в списке. Три варианта обивки можно сравнить здесь же.</p></div>
+<div class="matgrid"><div class="matbox">
+<div class="tones mattones" role="group" aria-label="Сравнить обивку"><button data-tone="E" aria-pressed="true">Изумруд</button><button data-tone="S" aria-pressed="false">Сапфир</button><button data-tone="L" aria-pressed="false" aria-label="Кожа, четыре цвета">Кожа</button></div>
+<div class="matphoto">
+<button class="open" id="matOpen" aria-label="Рассмотреть материал"><img id="matPic" width="840" height="630" loading="lazy" alt=""><span class="max"><svg><use href="#expand"/></svg></span></button>
+<aside id="callout" aria-hidden="true"></aside></div>
+<div class="matnav"><span id="matIndex" aria-live="polite"></span><button class="circle" id="matPrev" aria-label="Предыдущий материал"><svg class="left"><use href="#arr"/></svg></button><button class="circle" id="matNext" aria-label="Следующий материал"><svg><use href="#arr"/></svg></button></div></div>
+<div id="materialsList" role="group" aria-label="Материалы и рекомендации по уходу"></div></div>
+<p class="footnote">Указаны свойства для подбора материалов. Перед закупкой нужны образцы и подтверждение производителя по уходу и совместимости с применяемыми средствами.</p>
+</div></section>
+<section class="wrap" id="plans">
+<div class="heading"><div><p class="label">04 &nbsp; / &nbsp; Планировка</p><h2>Привязки и размеры</h2></div><p>Для сравнения сохранены обе расстановки. На схеме клиники показано, как входная группа связана с кабинетами.</p></div>
+<div class="plangrid"><div class="plancontent"><div class="switch" role="group" aria-label="План стойки"><button data-v="A" aria-pressed="true">А · По центру</button><button data-v="B" aria-pressed="false">Б · Слева</button></div>
+<div class="planlist" role="group" aria-label="Показать лист"><button data-plan="Plan" aria-pressed="true">Входная группа</button><button data-plan="Power">Розетки и сеть</button><button data-plan="Clinic">Клиника целиком</button></div>
+<div id="planInfo" aria-live="polite"></div>
+<button class="textlink" id="sheetOpen">Развернуть план <svg><use href="#expand"/></svg></button>
+</div><button class="open planpic" id="planOpen" aria-label="Развернуть план"><img src="Plan-B.svg" id="drawing" alt="Входная группа" loading="lazy"></button></div>
+</section>
+</main>
+<footer><div class="wrap"><p>ДофаминМед &nbsp; / &nbsp; 3D-концепция 05</p><p>Эскиз для согласования. Перед реализацией нужны обмеры, проверка проходов и рабочая документация.</p><a class="textlink" href="#top">Наверх <svg class="up"><use href="#arr"/></svg></a></div></footer>
+<dialog id="zoom" aria-label="Полноэкранный просмотр"><div class="tools"><button id="dismiss" aria-label="Закрыть">Закрыть &nbsp; ×</button><button id="scale" aria-pressed="false">Увеличить &nbsp; +</button></div><div class="canvas"><img alt="" id="full"></div><div class="slidepanel"><button class="circle" id="back" aria-label="Предыдущее изображение"><svg class="left"><use href="#arr"/></svg></button><span id="zoomcap" aria-live="polite"></span><button class="circle" id="forward" aria-label="Следующее изображение"><svg><use href="#arr"/></svg></button></div></dialog>
+</body></html>
+
+
