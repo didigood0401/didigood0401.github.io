@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kyphi · ароматы-состояния</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1214;--oud:#2a1a1c;--rose:#c98f8a;--dust:#e8d6cc;--amber:#b98a4e;--paper:#f3ebe3;--mut:#8c7770;--slow:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--oud)}
+body{font:300 16px/1.7 Manrope,system-ui,sans-serif;color:var(--dust);background:var(--oud);overflow-x:hidden}
+::selection{background:var(--rose);color:var(--ink)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+a{color:inherit;text-decoration:none}
+canvas#smoke{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 120%,rgba(20,10,12,.9),transparent 60%)}
+main,header,footer{position:relative;z-index:2}
+
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:28px 5vw;mix-blend-mode:difference;color:#f3ebe3;z-index:10}
+.brand{font:400 22px/1 "Cormorant Garamond",serif;letter-spacing:.42em;text-transform:uppercase}
+nav{display:flex;gap:34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+nav a{opacity:.7;transition:opacity 1.2s var(--slow)}nav a:hover{opacity:1}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:0 6vw}
+.hero small{display:block;font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--mut);opacity:0;animation:rise 2.6s 1.2s var(--slow) forwards}
+.hero h1{font:300 clamp(64px,13vw,190px)/.9 "Cormorant Garamond",serif;letter-spacing:.06em;margin:28px 0 30px;color:var(--paper)}
+.hero h1 span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(20px);animation:breathe 3.2s var(--slow) forwards}
+.hero p{max-width:520px;margin:0 auto;font:italic 300 clamp(20px,2vw,26px)/1.5 "Cormorant Garamond",serif;color:var(--dust);opacity:0;animation:rise 3s 2.6s var(--slow) forwards}
+@keyframes breathe{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:38px;left:50%;width:1px;height:70px;background:linear-gradient(var(--rose),transparent);transform-origin:top;animation:drop 3.6s 3.4s ease-in-out infinite;opacity:0}
+@keyframes drop{0%{transform:scaleY(0);opacity:0}30%{opacity:1}70%{transform:scaleY(1);opacity:.6}100%{transform:scaleY(1);opacity:0}}
+
+/* answer */
+.answer{padding:28vh 8vw 22vh;max-width:1100px;margin:0 auto}
+.label{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--rose)}
+.answer h2{font:300 clamp(34px,4.6vw,66px)/1.12 "Cormorant Garamond",serif;color:var(--paper);margin:26px 0 9vh;max-width:900px}
+.answer h2 em{color:var(--rose)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.note .sw{height:46vh;max-height:420px;border-radius:2px;margin-bottom:26px;position:relative;overflow:hidden}
+.note .sw:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.25));}
+.note:nth-child(1) .sw{background:radial-gradient(80% 60% at 40% 30%,#e4b6ad,transparent 70%),linear-gradient(160deg,#c98f8a,#7d4a4c)}
+.note:nth-child(2) .sw{background:radial-gradient(70% 50% at 60% 70%,#3d2422,transparent 70%),linear-gradient(170deg,#4a2c2a,#1c1012)}
+.note:nth-child(3) .sw{background:radial-gradient(70% 50% at 50% 40%,#e0b878,transparent 70%),linear-gradient(170deg,#b98a4e,#5a3a22)}
+.note h3{font:400 30px/1.1 "Cormorant Garamond",serif;color:var(--paper)}
+.note .t{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);margin:10px 0 14px}
+.note p{color:#cdb9ae;font-size:15px}
+
+.pause{height:60vh;display:grid;place-items:center;text-align:center;padding:0 8vw}
+.pause p{font:italic 300 clamp(26px,3.4vw,48px)/1.35 "Cormorant Garamond",serif;color:var(--paper);max-width:880px}
+
+/* states */
+.states{padding:18vh 6vw;background:linear-gradient(180deg,transparent,rgba(243,235,227,.04) 30%,transparent)}
+.states .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:9vh;flex-wrap:wrap}
+.states h2{font:300 clamp(40px,5vw,76px)/1 "Cormorant Garamond",serif;color:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw}
+.card{position:relative;padding:5vh 2.4vw 4vh;min-height:68vh;display:flex;flex-direction:column;border:1px solid rgba(232,214,204,.12);transition:border-color 1.6s var(--slow),background 1.6s var(--slow);cursor:default;overflow:hidden}
+.card:hover{border-color:rgba(201,143,138,.5);background:rgba(201,143,138,.04)}
+.card .n{font:300 14px "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--mut)}
+.flacon{flex:1;display:grid;place-items:center;padding:4vh 0}
+.flacon svg{width:min(140px,60%);transition:transform 2.4s var(--slow)}
+.card:hover .flacon svg{transform:translateY(-10px) rotate(-2deg)}
+.card h3{font:400 38px/1 "Cormorant Garamond",serif;color:var(--paper)}
+.card .acc{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin:12px 0}
+.card p{font-size:14.5px;color:#cdb9ae;max-width:320px}
+.card .more{margin-top:26px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dust);display:inline-flex;gap:14px;align-items:center}
+.card .more i{display:block;width:40px;height:1px;background:currentColor;transition:width 1.4s var(--slow)}
+.card:hover .more i{width:70px}
+
+/* quiz */
+.quiz{padding:22vh 8vw;display:grid;grid-template-columns:1fr 1.2fr;gap:8vw;align-items:center}
+.quiz h2{font:300 clamp(38px,4.4vw,64px)/1.05 "Cormorant Garamond",serif;color:var(--paper);margin-top:22px}
+.quiz .lead{color:#cdb9ae;margin-top:26px;max-width:420px}
+.q{min-height:340px}
+.q .step{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--mut)}
+.q h4{font:300 clamp(26px,2.6vw,36px)/1.25 "Cormorant Garamond",serif;color:var(--paper);margin:18px 0 30px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;padding:20px 24px;border:1px solid rgba(232,214,204,.16);background:transparent;color:var(--dust);font:300 16px Manrope,sans-serif;cursor:pointer;transition:border-color 1.2s var(--slow),background 1.2s var(--slow),padding 1.2s var(--slow)}
+.opt:hover{border-color:var(--rose);background:rgba(201,143,138,.06);padding-left:34px}
+.fade{animation:qIn 1.6s var(--slow)}
+@keyframes qIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.res h4 em{color:var(--rose)}
+.again{margin-top:28px;background:none;border:0;color:var(--mut);font:12px Manrope;letter-spacing:.28em;text-transform:uppercase;cursor:pointer}
+
+/* ritual */
+.ritual{padding:18vh 8vw;border-top:1px solid rgba(232,214,204,.1)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;margin-top:8vh}
+.steps div b{font:300 70px/1 "Cormorant Garamond",serif;color:rgba(201,143,138,.55)}
+.steps h3{font:400 28px "Cormorant Garamond",serif;color:var(--paper);margin:16px 0 10px}
+.steps p{color:#cdb9ae;font-size:15px}
+
+.sub{padding:20vh 8vw;text-align:center}
+.sub h2{font:300 clamp(34px,4vw,58px)/1.1 "Cormorant Garamond",serif;color:var(--paper);max-width:780px;margin:22px auto 34px}
+.sub form{display:flex;max-width:520px;margin:0 auto;border-bottom:1px solid rgba(232,214,204,.35)}
+.sub input{flex:1;background:none;border:0;padding:16px 4px;color:var(--paper);font:300 16px Manrope;outline:none}
+.sub button{background:none;border:0;color:var(--rose);font:12px Manrope;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+.sub .ok{margin-top:22px;color:var(--mut);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:20px;min-height:30px}
+footer{padding:8vh 8vw 6vh;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);border-top:1px solid rgba(232,214,204,.08)}
+
+.rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 2.2s var(--slow),transform 2.2s var(--slow),filter 2.2s var(--slow)}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.35s}.d2{transition-delay:.7s}.d3{transition-delay:1.05s}
+.demo-tag{position:fixed;left:18px;bottom:16px;z-index:11;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+
+@media(max-width:860px){nav{display:none}.notes,.cards,.steps,.quiz{grid-template-columns:1fr}.card{min-height:auto}.quiz{gap:6vh}.note .sw{height:30vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.hero small,.hero p,.rv{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="smoke"></canvas><div class="veil"></div>
+<header><a class="brand" href="#top">Kyphi</a><nav><a href="#rose">Уд и роза</a><a href="#states">Состояния</a><a href="#quiz">Подбор</a><a href="#ritual">Ритуал</a></nav></header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <small>ароматы-состояния · уход для тела</small>
+    <h1 id="title"></h1>
+    <p>Сайт, который не кричит, а приглашает. Как благовоние перед сном.</p>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<section class="answer" id="rose">
+  <div class="label rv">Как выглядит запах уд-розы на экране</div>
+  <h2 class="rv d1">Это <em>темп</em>: тёмная древесная пауза, в которой медленно раскрывается роза. Цвет, который темнеет к краям и теплеет к центру.</h2>
+  <div class="notes">
+    <div class="note rv"><div class="sw"></div><div class="t">верхняя нота · 0–15 минут</div><h3>Роза</h3><p>Пыльный розовый, много воздуха, лёгкий шрифт. Блоки появляются медленно, как будто проступают сквозь дымку.</p></div>
+    <div class="note rv d1"><div class="sw"></div><div class="t">сердце · первый час</div><h3>Уд</h3><p>Глубокий сливовый и копчёное дерево. Длинные паузы между блоками: экран даёт аромату раскрыться, ничего не торопит.</p></div>
+    <div class="note rv d2"><div class="sw"></div><div class="t">шлейф · до утра</div><h3>Смола</h3><p>Тёплый янтарь в деталях: тонкие линии, курсив, золото без блеска. То, что остаётся на коже и в памяти.</p></div>
+  </div>
+</section>
+
+<section class="pause"><p class="rv">Мы не продаём формулы. Мы предлагаем состояние, в которое хочется войти.</p></section>
+
+<section class="states" id="states">
+  <div class="head"><div><div class="label rv">Коллекция</div><h2 class="rv d1">Три состояния</h2></div><p class="rv d2" style="max-width:380px;color:#cdb9ae">Карточки и коллекции собраны из блоков дизайн-системы: команда бренда меняет их сама, без разработчика.</p></div>
+  <div class="cards">
+    <article class="card rv"><span class="n">I</span><div class="flacon">FLACON1</div><h3>Спокойствие</h3><div class="acc">роза · ирис · белый мускус</div><p>Масло для тела перед сном. Дыхание выравнивается, плечи опускаются.</p><a class="more" href="#quiz">Узнать состояние <i></i></a></article>
+    <article class="card rv d1"><span class="n">II</span><div class="flacon">FLACON2</div><h3>Сила</h3><div class="acc">уд · кедр · чёрный перец</div><p>Крем для рук и шеи. Собранность и тихая уверенность на весь день.</p><a class="more" href="#quiz">Узнать состояние <i></i></a></article>
+    <article class="card rv d2"><span class="n">III</span><div class="flacon">FLACON3</div><h3>Желание</h3><div class="acc">роза · уд · ладанная смола</div><p>Сухое масло с мерцанием. Тепло, которое хочется подойти и почувствовать.</p><a class="more" href="#quiz">Узнать состояние <i></i></a></article>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
+  <div><div class="label rv">Квиз</div><h2 class="rv d1">Выбрать состояние</h2><p class="lead rv d2">Три вопроса без спешки. Ответ подскажет, с какого аромата начать ритуал.</p></div>
+  <div class="q" id="q"></div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="label rv">Ритуал</div>
+  <div class="steps">
+    <div class="rv"><b>01</b><h3>Тишина</h3><p>Приглушите свет. Сайт тоже не перебивает: без таймеров, всплывающих окон и «скидка до конца дня».</p></div>
+    <div class="rv d1"><b>02</b><h3>Тепло</h3><p>Согрейте масло в ладонях. Пауза в несколько секунд – и аромат раскрывается сам.</p></div>
+    <div class="rv d2"><b>03</b><h3>Шлейф</h3><p>Нанесите на запястья и шею. То, что останется до утра, и есть ваше состояние.</p></div>
+  </div>
+</section>
+
+<section class="sub">
+  <div class="label rv">Письма</div>
+  <h2 class="rv d1">Редкие письма о новых ароматах и ритуалах. Раз в месяц, не чаще.</h2>
+  <form class="rv d2" onsubmit="event.preventDefault();this.nextElementSibling.textContent='Спасибо. Первое письмо придёт вместе с новой луной.';this.reset()"><input type="email" required placeholder="Ваша почта"><button>Получать</button></form>
+  <div class="ok"></div>
+</section>
+</main>
+<footer><span>Kyphi · рабочее название</span><span>Демо-концепция для бренда · данные условные</span></footer>
+<div class="demo-tag">демо</div>
+
+<script>
+/* заголовок по буквам */
+const T='KYPHI',h=document.getElementById('title');
+h.innerHTML=[...T].map((c,i)=>`<span style="animation-delay:${.3+i*.28}s">${c}</span>`).join('');
+
+/* флаконы */
+const fl=(c1,c2,cap)=>`<svg viewBox="0 0 120 220"><defs><linearGradient id="g${c1.slice(1)}" x1="0" x2="1"><stop offset="0" stop-color="${c2}"/><stop offset=".5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+<rect x="44" y="8" width="32" height="34" rx="3" fill="${cap}"/><rect x="50" y="40" width="20" height="14" fill="#2a1a1c" opacity=".6"/>
+<path d="M22 70 Q22 54 40 54 H80 Q98 54 98 70 V196 Q98 212 82 212 H38 Q22 212 22 196Z" fill="url(#g${c1.slice(1)})" opacity=".92"/>
+<path d="M30 74 V190" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+<text x="60" y="150" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" letter-spacing="4" fill="#f3ebe3" opacity=".85">KYPHI</text></svg>`;
+document.querySelectorAll('.flacon').forEach((el,i)=>{el.innerHTML=[fl('#e3b1aa','#a86d6b','#b98a4e'),fl('#5b3431','#24151a','#8a6a44'),fl('#d0a36a','#7c5532','#2a1a1c')][i]});
+
+/* дымка: медленные частицы */
+const cv=document.getElementById('smoke'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',rs);rs();
+const cols=[[201,143,138],[185,138,78],[120,70,72]];
+for(let i=0;i<26;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:(120+Math.random()*260)*devicePixelRatio,vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.12,c:cols[i%3],a:.05+Math.random()*.06,ph:Math.random()*6});
+let sy=0;addEventListener('scroll',()=>sy=scrollY,{passive:true});
+(function f(t){cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ for(const p of P){p.x+=p.vx+Math.sin(t/9000+p.ph)*.15;p.y+=p.vy;if(p.y<-p.r)p.y=H+p.r;if(p.x<-p.r)p.x=W+p.r;if(p.x>W+p.r)p.x=-p.r;
+  const yy=p.y-sy*.08*devicePixelRatio,g=cx.createRadialGradient(p.x,yy,0,p.x,yy,p.r);
+  g.addColorStop(0,`rgba(${p.c},${p.a})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,yy,p.r,0,7);cx.fill()}
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)})(0);
+
+/* появление блоков */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* квиз */
+const Q=[
+ ['Когда вы чаще всего думаете о себе?',['Поздно вечером, когда всё затихло','Утром, перед важным днём','Когда хочется, чтобы на тебя смотрели']],
+ ['Какой свет вам ближе?',['Свеча за матовым стеклом','Холодное раннее солнце','Тёплый янтарный абажур']],
+ ['Что должно остаться до утра?',['Тишина и ровное дыхание','Ощущение опоры','Шлейф, о котором спросят']],
+];
+const R=[['Спокойствие','роза · ирис · белый мускус'],['Сила','уд · кедр · чёрный перец'],['Желание','роза · уд · ладанная смола']];
+let step=0,score=[0,0,0];
+function draw(){const q=document.getElementById('q');
+ if(step<Q.length){q.innerHTML=`<div class="fade"><div class="step">вопрос ${step+1} из ${Q.length}</div><h4>${Q[step][0]}</h4><div class="opts">${Q[step][1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div></div>`}
+ else{const w=score.indexOf(Math.max(...score));q.innerHTML=`<div class="fade res"><div class="step">ваше состояние</div><h4>Начните с <em>«${R[w][0]}»</em>.<br>${R[w][1]}</h4><p style="color:#cdb9ae">Нанесите вечером на тёплую кожу и не спешите: аромату нужна пауза.</p><button class="again">Пройти заново</button></div>`}}
+document.getElementById('q').addEventListener('click',e=>{
+ const o=e.target.closest('.opt');if(o){score[+o.dataset.i]++;step++;o.style.borderColor='#c98f8a';setTimeout(draw,700)}
+ if(e.target.closest('.again')){step=0;score=[0,0,0];draw()}});
+draw();
+</script>
+</body>
+</html>
